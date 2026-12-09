@@ -1,579 +1,191 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
-  <title>HALORA RIDE</title>
-
-  <link
-    rel="icon"
-    type="image/png"
-    href="./assets/file_0000000043f08211a4b2f2ae3238c0b5.png"
-  >
-
-  <style>
-
-    /* =========================
-       RESET
-    ========================= */
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-
-    /* =========================
-       BODY
-    ========================= */
-
-    body {
-
-      font-family:
-        Arial,
-        Helvetica,
-        sans-serif;
-
-      background:
-        radial-gradient(
-          circle at top,
-          #101a30 0%,
-          #030914 45%,
-          #00040a 100%
-        );
-
-      color: #ffffff;
-
-      min-height: 100vh;
-
-      overflow: hidden;
-    }
-
-
-    /* =========================
-       TOP BAR
-    ========================= */
-
-    .topbar {
-
-      width: 100%;
-
-      height: 70px;
-
-      display: flex;
-
-      align-items: center;
-
-      justify-content: center;
-
-      padding: 0 20px;
-
-      background:
-        rgba(5, 10, 25, 0.88);
-
-      backdrop-filter:
-        blur(12px);
-
-      -webkit-backdrop-filter:
-        blur(12px);
-
-      border-bottom:
-        1px solid
-        rgba(255, 183, 0, 0.18);
-
-      position: relative;
-
-      z-index: 10;
-    }
-
-
-    /* =========================
-       LOGO
-    ========================= */
-
-    .logo {
-
-      font-size: 23px;
-
-      font-weight: 800;
-
-      letter-spacing: 2px;
-
-      text-transform: uppercase;
-
-      background:
-        linear-gradient(
-          45deg,
-          #ffffff 20%,
-          #ffffff 45%,
-          #ffb700 75%,
-          #ff9900 100%
-        );
-
-      -webkit-background-clip: text;
-
-      -webkit-text-fill-color: transparent;
-
-      background-clip: text;
-
-      filter:
-        drop-shadow(
-          0 0 8px
-          rgba(255, 183, 0, 0.25)
-        );
-    }
-
-
-    /* =========================
-       HERO
-    ========================= */
-
-    .hero {
-
-      width: 100%;
-
-      min-height:
-        calc(100vh - 70px);
-
-      display: flex;
-
-      justify-content: center;
-
-      align-items: center;
-
-      padding: 15px;
-
-      position: relative;
-
-      z-index: 2;
-    }
-
-
-    /* =========================
-       HERO BOX
-    ========================= */
-
-    .hero-box {
-
-      width: 100%;
-
-      max-width: 520px;
-
-      display: flex;
-
-      justify-content: center;
-
-      align-items: center;
-
-      position: relative;
-    }
-
-
-    /* =========================
-       VIDEO
-    ========================= */
-
-    .hero-video {
-
-      width: 100%;
-
-      max-width: 520px;
-
-      height: auto;
-
-      max-height:
-        calc(100vh - 95px);
-
-      object-fit: contain;
-
-      display: block;
-
-      border-radius: 20px;
-
-      background: #000000;
-
-      border:
-        1px solid
-        rgba(255, 183, 0, 0.20);
-
-      box-shadow:
-
-        0 0 20px
-        rgba(255, 183, 0, 0.30),
-
-        0 0 50px
-        rgba(255, 183, 0, 0.12);
-
-      animation:
-        videoGlow 3s
-        ease-in-out
-        infinite;
-    }
-
-
-    /* =========================
-       VIDEO GLOW
-    ========================= */
-
-    @keyframes videoGlow {
-
-      0% {
-
-        box-shadow:
-          0 0 20px
-          rgba(255, 183, 0, 0.20);
-      }
-
-      50% {
-
-        box-shadow:
-          0 0 35px
-          rgba(255, 183, 0, 0.40);
-      }
-
-      100% {
-
-        box-shadow:
-          0 0 20px
-          rgba(255, 183, 0, 0.20);
-      }
-    }
-
-
-    /* =========================
-       LOADING
-    ========================= */
-
-    .loading {
-
-      position: fixed;
-
-      left: 50%;
-
-      top: 50%;
-
-      transform:
-        translate(-50%, -50%);
-
-      z-index: 20;
-
-      font-size: 16px;
-
-      font-weight: 600;
-
-      letter-spacing: 1px;
-
-      color: #ffb700;
-
-      background:
-        rgba(0,0,0,0.55);
-
-      padding:
-        12px 20px;
-
-      border-radius: 30px;
-
-      opacity: 0;
-
-      pointer-events: none;
-
-      transition: 0.3s;
-    }
-
-
-    /* =========================
-       BOTTOM GLOW
-    ========================= */
-
-    .bottom-glow {
-
-      position: fixed;
-
-      left: 50%;
-
-      bottom: -180px;
-
-      transform:
-        translateX(-50%);
-
-      width: 600px;
-
-      height: 350px;
-
-      background:
-        radial-gradient(
-          ellipse,
-          rgba(255, 183, 0, 0.12),
-          transparent 70%
-        );
-
-      pointer-events: none;
-
-      z-index: 1;
-    }
-
-
-    /* =========================
-       MOBILE
-    ========================= */
-
-    @media (max-width: 600px) {
-
-      .topbar {
-
-        height: 62px;
-
-        padding: 0 15px;
-      }
-
-      .logo {
-
-        font-size: 20px;
-
-        letter-spacing: 1.5px;
-      }
-
-      .hero {
-
-        min-height:
-          calc(100vh - 62px);
-
-        padding: 8px;
-      }
-
-      .hero-box {
-
-        width: 100%;
-
-        max-width: 100%;
-      }
-
-      .hero-video {
-
-        width: 100%;
-
-        max-width: 100%;
-
-        max-height:
-          calc(100vh - 78px);
-
-        border-radius: 15px;
-      }
-    }
-
-
-    /* =========================
-       SMALL HEIGHT MOBILE
-    ========================= */
-
-    @media (max-height: 650px) {
-
-      .hero {
-
-        padding: 5px;
-      }
-
-      .hero-video {
-
-        max-height:
-          calc(100vh - 70px);
-      }
-    }
-
-  </style>
-
-</head>
-
-
-<body>
-
-
-  <!-- =========================
-       HEADER
-  ========================= -->
-
-  <header class="topbar">
-
-    <div class="logo">
-      HALORA RIDE
-    </div>
-
-  </header>
-
-
-  <!-- =========================
-       VIDEO SECTION
-  ========================= -->
-
-  <main class="hero">
-
-    <div class="hero-box">
-
-      <video
-        id="haloraVideo"
-        class="hero-video"
-        autoplay
-        muted
-        playsinline
-        preload="auto"
-      >
-
-        <!-- YOUR UPLOADED VIDEO -->
-
-        <source
-          src="./assets/HALORA_20260917_104007_0000.mp4"
-          type="video/mp4"
-        >
-
-        आपका browser video support नहीं करता।
-
-      </video>
-
-    </div>
-
-  </main>
-
-
-  <!-- =========================
-       LOADING
-  ========================= -->
-
-  <div
-    id="loading"
-    class="loading"
-  >
-    Loading HALORA...
-  </div>
-
-
-  <!-- =========================
-       GLOW
-  ========================= -->
-
-  <div class="bottom-glow"></div>
-
-
-  <!-- =========================
-       JAVASCRIPT
-  ========================= -->
-
-  <script>
-
-    const video =
-      document.getElementById(
-        "haloraVideo"
-      );
-
-    const loading =
-      document.getElementById(
-        "loading"
-      );
-
-
-    /* =========================
-       VIDEO END
-       OPEN LOGIN PAGE
-    ========================= */
-
-    video.addEventListener(
-      "ended",
-      function () {
-
-        window.location.href =
-          "./login.html";
-
-      }
-    );
-
-
-    /* =========================
-       VIDEO LOADED
-    ========================= */
-
-    video.addEventListener(
-      "loadeddata",
-      function () {
-
-        loading.style.opacity = "0";
-
-      }
-    );
-
-
-    /* =========================
-       TRY AUTOPLAY
-    ========================= */
-
-    window.addEventListener(
-      "load",
-      function () {
-
-        video.muted = true;
-
-        video.play()
-          .then(function () {
-
-            console.log(
-              "HALORA video started"
-            );
-
-          })
-          .catch(function (error) {
-
-            console.log(
-              "Autoplay blocked:",
-              error
-            );
-
-            loading.style.opacity = "1";
-
-          });
-
-      }
-    );
-
-
-    /* =========================
-       VIDEO ERROR
-    ========================= */
-
-    video.addEventListener(
-      "error",
-      function () {
-
-        console.log(
-          "HALORA video load error"
-        );
-
-        /*
-          अगर video नहीं मिली,
-          तो login page खोल दें
-        */
-
-        setTimeout(
-          function () {
-
-            window.location.href =
-              "./login.html";
-
-          },
-          1500
-        );
-
-      }
-    );
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>HALORA | Rides, Hotels, Trips & Travel Booking</title>
+  <meta name="description" content="Discover HALORA, a travel and booking platform for rides, hotels, tour packages and travel services across India. Explore services and get started.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://halorebook.web.app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HALORA">
+  <meta property="og:title" content="HALORA | Rides, Hotels, Trips & Travel Booking">
+  <meta property="og:description" content="Explore rides, hotels, tour packages and travel services with HALORA.">
+  <meta property="og:url" content="https://halorebook.web.app/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="HALORA | Travel & Booking Platform">
+  <meta name="twitter:description" content="Explore rides, hotels, tour packages and travel services with HALORA.">
+
+  <link rel="icon" type="image/png" href="./assets/file_0000000043f08211a4b2f2ae3238c0b5.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "HALORA",
+    "url": "https://halorebook.web.app/",
+    "logo": "https://halorebook.web.app/assets/file_0000000043f08211a4b2f2ae3238c0b5.png",
+    "description": "A travel and booking platform for rides, hotels, tour packages and travel services."
+  }
   </script>
 
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: radial-gradient(circle at top, #101a30 0%, #030914 45%, #00040a 100%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .topbar {
+      width: 100%; min-height: 70px; display: flex; align-items: center;
+      justify-content: center; padding: 12px 20px;
+      background: rgba(5, 10, 25, .92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 183, 0, .18);
+      position: relative; z-index: 10;
+    }
+    .logo {
+      font-size: 23px; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(45deg, #fff 20%, #fff 45%, #ffb700 75%, #ff9900 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 8px rgba(255, 183, 0, .25));
+    }
+    .hero {
+      width: 100%; min-height: calc(100vh - 70px); display: flex;
+      justify-content: center; align-items: center; padding: 15px;
+      position: relative; z-index: 2;
+    }
+    .hero-box { width: 100%; max-width: 520px; display: flex; justify-content: center; align-items: center; }
+    .hero-video {
+      width: 100%; max-width: 520px; height: auto; max-height: calc(100vh - 95px);
+      object-fit: contain; display: block; border-radius: 20px; background: #000;
+      border: 1px solid rgba(255, 183, 0, .20);
+      box-shadow: 0 0 20px rgba(255, 183, 0, .30), 0 0 50px rgba(255, 183, 0, .12);
+      animation: videoGlow 3s ease-in-out infinite;
+    }
+    @keyframes videoGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 183, 0, .20); }
+      50% { box-shadow: 0 0 35px rgba(255, 183, 0, .40); }
+    }
+    .loading {
+      position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      z-index: 20; font-size: 16px; font-weight: 600; letter-spacing: 1px;
+      color: #ffb700; background: rgba(0,0,0,.55); padding: 12px 20px;
+      border-radius: 30px; opacity: 0; pointer-events: none; transition: .3s;
+    }
+    .seo-content {
+      max-width: 900px; margin: 0 auto; padding: 48px 22px 64px;
+      line-height: 1.7; color: #e8edf7;
+    }
+    .seo-content h1, .seo-content h2 { color: #fff; line-height: 1.25; margin: 0 0 14px; }
+    .seo-content h1 { font-size: clamp(27px, 5vw, 40px); }
+    .seo-content h2 { font-size: 23px; margin-top: 30px; }
+    .seo-content p { margin: 0 0 14px; color: #cbd5e1; }
+    .service-list { padding-left: 22px; color: #cbd5e1; }
+    .service-list li { margin: 7px 0; }
+    .start-link {
+      display: inline-block; margin-top: 14px; padding: 12px 20px;
+      border-radius: 28px; background: #ffb700; color: #111827;
+      font-weight: 700; text-decoration: none;
+    }
+    .bottom-glow {
+      position: fixed; left: 50%; bottom: -180px; transform: translateX(-50%);
+      width: 600px; height: 350px;
+      background: radial-gradient(ellipse, rgba(255, 183, 0, .12), transparent 70%);
+      pointer-events: none; z-index: 1;
+    }
+    @media (max-width: 600px) {
+      .topbar { min-height: 62px; padding: 0 15px; }
+      .logo { font-size: 20px; letter-spacing: 1.5px; }
+      .hero { min-height: calc(100vh - 62px); padding: 8px; }
+      .hero-box, .hero-video { width: 100%; max-width: 100%; }
+      .hero-video { max-height: calc(100vh - 78px); border-radius: 15px; }
+      .seo-content { padding: 34px 18px 50px; }
+    }
+    @media (max-height: 650px) {
+      .hero { padding: 5px; }
+      .hero-video { max-height: calc(100vh - 70px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-video { animation: none; }
+    }
+  </style>
+</head>
 
+<body>
+  <header class="topbar">
+    <div class="logo">HALORA</div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="HALORA introduction video">
+      <div class="hero-box">
+        <video id="haloraVideo" class="hero-video" autoplay muted playsinline preload="metadata"
+               aria-label="HALORA introduction video">
+          <source src="./assets/HALORA_20260917_104007_0000.mp4" type="video/mp4">
+          आपका browser video support नहीं करता।
+        </video>
+      </div>
+    </section>
+
+    <!-- Search-engine-readable introduction and useful content for visitors -->
+    <section class="seo-content">
+      <h1>HALORA – Rides, Hotels, Trips &amp; Travel Booking</h1>
+      <p>Welcome to HALORA. HALORA is a travel and booking platform being developed to bring multiple travel services together in one place. Explore ride options, hotel stays, tour packages and travel-related services across India.</p>
+
+      <h2>Explore HALORA Services</h2>
+      <ul class="service-list">
+        <li><strong>Ride Booking:</strong> Explore bike, taxi and auto ride booking options.</li>
+        <li><strong>Hotel Booking:</strong> Find hotel stay options for your journey.</li>
+        <li><strong>Tour Packages:</strong> Discover trips and travel packages.</li>
+        <li><strong>Travel Partners:</strong> Learn about partner opportunities for eligible service providers.</li>
+      </ul>
+
+      <h2>Travel planning made simpler</h2>
+      <p>HALORA aims to make it easier for people to discover travel services through a convenient online experience. Service availability, booking options and coverage may vary as the platform develops.</p>
+
+      <a class="start-link" href="./login.html">Get Started with HALORA</a>
+    </section>
+  </main>
+
+  <div id="loading" class="loading" role="status" aria-live="polite">Loading HALORA...</div>
+  <div class="bottom-glow" aria-hidden="true"></div>
+
+  <script>
+    const video = document.getElementById("haloraVideo");
+    const loading = document.getElementById("loading");
+
+    // Preserve the existing intro-video flow: open login after the video ends.
+    video.addEventListener("ended", function () {
+      window.location.href = "./login.html";
+    });
+
+    video.addEventListener("loadeddata", function () {
+      loading.style.opacity = "0";
+    });
+
+    window.addEventListener("load", function () {
+      video.muted = true;
+      video.play().then(function () {
+        console.log("HALORA video started");
+      }).catch(function (error) {
+        console.log("Autoplay blocked:", error);
+        loading.style.opacity = "1";
+      });
+    });
+
+    video.addEventListener("error", function () {
+      console.log("HALORA video load error");
+      // Keep the landing page readable if the intro video is unavailable.
+      loading.style.opacity = "0";
+    });
+  </script>
 </body>
-
 </html>
